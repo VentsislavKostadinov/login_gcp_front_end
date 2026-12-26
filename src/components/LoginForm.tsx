@@ -10,20 +10,31 @@ import {
 } from "@mui/material";
 import { styled } from "@mui/material/styles";
 import { useUserLogin } from "../hooks/useUserLogin";
+import type { LoginFormResponse } from "../model/LoginForm.types";
 
 const FormTitle = styled(Typography)({
   fontWeight: 600,
 }) as typeof Typography;
 
-export const LoginForm = () => {
+type LoginFormProps = {
+  onLoginSuccess: (data: LoginFormResponse) => void;
+};
+
+export const LoginForm = ({ onLoginSuccess }: LoginFormProps) => {
   const [email, setEmail] = useState<string>("");
   const [password, setPassword] = useState<string>("");
-  const { data, loading, error, login } = useUserLogin();
+  const { loading, error, login } = useUserLogin();
 
-  const handleSubmit = (event: SubmitEvent<HTMLFormElement>) => {
+  const handleSubmit = async (event: SubmitEvent<HTMLFormElement>) => {
     event.preventDefault();
-    console.log("Submitting form with values:", { email, password });
-    login({ email, password });
+    let data: LoginFormResponse;
+    try {
+      data = await login({ email, password });
+    } catch {
+      // The login hook exposes the error in the alert below.
+      return;
+    }
+    onLoginSuccess(data);
   };
 
   return (
@@ -65,20 +76,6 @@ export const LoginForm = () => {
         >
           Sign in
         </Button>
-
-        {data && (
-          <Stack spacing={0.5}>
-            <Typography variant="body2">UID: {data.uid}</Typography>
-            <Typography variant="body2">Email: {data.mail}</Typography>
-            <Typography variant="body2">ID token: {data.idToken}</Typography>
-            <Typography variant="body2">
-              Refresh token: {data.refreshToken}
-            </Typography>
-            <Typography variant="body2">
-              Expires in: {data.expiresIn}s
-            </Typography>
-          </Stack>
-        )}
       </Stack>
     </Box>
   );

@@ -1,6 +1,7 @@
 import { Container, Paper } from "@mui/material";
 import { styled } from "@mui/material/styles";
 import LoginForm from "../components/LoginForm";
+import type { LoginFormResponse } from "../model/LoginForm.types";
 
 const PageWrapper = styled("div")(({ theme }) => ({
   minHeight: "100vh",
@@ -15,12 +16,16 @@ const LoginCard = styled(Paper)(({ theme }) => ({
   borderRadius: 16,
 }));
 
-export const Login = () => {
+type LoginProps = {
+  onLoginSuccess: (data: LoginFormResponse) => void;
+};
+
+export const Login = ({ onLoginSuccess }: LoginProps) => {
   return (
     <PageWrapper>
       <Container maxWidth="xs">
         <LoginCard elevation={3}>
-          <LoginForm />
+          <LoginForm onLoginSuccess={onLoginSuccess} />
         </LoginCard>
       </Container>
     </PageWrapper>
