@@ -3,9 +3,9 @@ import react from '@vitejs/plugin-react'
 
 // https://vite.dev/config/
 export default defineConfig(({ command }) => ({
-  base: command === 'build' ? '/login_gcp_front_end/' : '/',
-  plugins: [react()],
-  server: {
-    port: 3000,
-  },
+    base: command === 'build' ? '/login_gcp_front_end/' : '/',
+    plugins: [react()],
+    server: {
+        port: 3000,
+    },
 }))

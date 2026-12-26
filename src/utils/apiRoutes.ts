@@ -1,4 +1,4 @@
 export enum ApiRoutes {
     LOGIN = '/users/login',
-    ME = '/users/me'
+    ME = '/users/me',
 }
