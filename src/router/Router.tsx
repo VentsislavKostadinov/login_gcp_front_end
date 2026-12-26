@@ -1,36 +1,51 @@
-import { useState } from "react";
-import { BrowserRouter, Routes, Route, Navigate, useNavigate } from "react-router-dom";
-import Login from "../pages/Login";
-import Home from "../pages/Home";
-import type { LoginFormResponse } from "../model/LoginForm.types";
+import { useState } from 'react'
+import {
+    BrowserRouter,
+    Routes,
+    Route,
+    Navigate,
+    useNavigate,
+} from 'react-router-dom'
+import Login from '../pages/Login'
+import Home from '../pages/Home'
+import type { LoginFormResponse } from '../model/LoginForm.types'
 
 const AppRoutes = () => {
-  const [idToken, setIdToken] = useState<string | null>(null);
-  const navigate = useNavigate();
+    const [idToken, setIdToken] = useState<string | null>(null)
+    const navigate = useNavigate()
 
-  const handleLoginSuccess = (data: LoginFormResponse) => {
-    setIdToken(data.idToken);
-    navigate("/home", { replace: true });
-  };
+    const handleLoginSuccess = (data: LoginFormResponse) => {
+        setIdToken(data.idToken)
+        navigate('/home', { replace: true })
+    }
 
-  return (
-    <Routes>
-      <Route path="/" element={<Navigate to="/login" replace />} />
-      <Route path="/login" element={<Login onLoginSuccess={handleLoginSuccess} />} />
-      <Route
-        path="/home"
-        element={idToken ? <Home idToken={idToken} /> : <Navigate to="/login" replace />}
-      />
-    </Routes>
-  );
-};
+    return (
+        <Routes>
+            <Route path="/" element={<Navigate to="/login" replace />} />
+            <Route
+                path="/login"
+                element={<Login onLoginSuccess={handleLoginSuccess} />}
+            />
+            <Route
+                path="/home"
+                element={
+                    idToken ? (
+                        <Home idToken={idToken} />
+                    ) : (
+                        <Navigate to="/login" replace />
+                    )
+                }
+            />
+        </Routes>
+    )
+}
 
 export const Router = () => {
-  return (
-    <BrowserRouter basename={import.meta.env.BASE_URL}>
-      <AppRoutes />
-    </BrowserRouter>
-  );
-};
+    return (
+        <BrowserRouter basename={import.meta.env.BASE_URL}>
+            <AppRoutes />
+        </BrowserRouter>
+    )
+}
 
-export default Router;
+export default Router
