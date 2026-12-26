@@ -1,7 +1,12 @@
 import { Router } from './router/Router'
+import { AppThemeProvider } from './utils/AppThemeProvider'
 
 function App() {
-  return <Router />
+  return (
+    <AppThemeProvider>
+      <Router />
+    </AppThemeProvider>
+  )
 }
 
 export default App

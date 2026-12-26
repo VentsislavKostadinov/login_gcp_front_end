@@ -4,17 +4,11 @@ import {
   Alert,
   Box,
   Button,
-  Stack,
   TextField,
-  Typography,
 } from "@mui/material";
-import { styled } from "@mui/material/styles";
+import { StyledFormTitle, StyledLoginFormContent } from "../common/styled/StyledLoginComponents";
 import { useUserLogin } from "../hooks/useUserLogin";
 import type { LoginFormResponse } from "../model/LoginForm.types";
-
-const FormTitle = styled(Typography)({
-  fontWeight: 600,
-}) as typeof Typography;
 
 type LoginFormProps = {
   onLoginSuccess: (data: LoginFormResponse) => void;
@@ -39,10 +33,10 @@ export const LoginForm = ({ onLoginSuccess }: LoginFormProps) => {
 
   return (
     <Box component="form" onSubmit={handleSubmit} noValidate>
-      <Stack spacing={2}>
-        <FormTitle variant="h5" component="h1">
+      <StyledLoginFormContent>
+        <StyledFormTitle variant="h5" component="h1">
           Sign in
-        </FormTitle>
+        </StyledFormTitle>
 
         <TextField
           label="Email"
@@ -76,7 +70,7 @@ export const LoginForm = ({ onLoginSuccess }: LoginFormProps) => {
         >
           Sign in
         </Button>
-      </Stack>
+      </StyledLoginFormContent>
     </Box>
   );
 };
