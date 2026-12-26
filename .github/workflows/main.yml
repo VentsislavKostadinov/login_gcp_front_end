@@ -45,15 +45,15 @@ jobs:
         uses: google-github-actions/setup-gcloud@v3
 
       - name: Upload static site to GCS
-        run: gcloud storage rsync --recursive --delete-unmatched-destination-objects dist gs://login_gcp_front_end
+        run: gcloud storage rsync --recursive --delete-unmatched-destination-objects dist gs://full-stack-gcp-app-frontend
 
       - name: Set cache-control for entry HTML
         run: |
-          gcloud storage objects update gs://login_gcp_front_end/index.html --cache-control="no-cache,max-age=0,must-revalidate"
-          gcloud storage objects update gs://login_gcp_front_end/404.html --cache-control="no-cache,max-age=0,must-revalidate"
+          gcloud storage objects update gs://full-stack-gcp-app-frontend/index.html --cache-control="no-cache,max-age=0,must-revalidate"
+          gcloud storage objects update gs://full-stack-gcp-app-frontend/404.html --cache-control="no-cache,max-age=0,must-revalidate"
 
       - name: Set cache-control for static assets
-        run: gcloud storage objects update "gs://login_gcp_front_end/assets/*" --cache-control="public,max-age=31536000,immutable"
+        run: gcloud storage objects update "gs://full-stack-gcp-app-frontend/assets/*" --cache-control="public,max-age=31536000,immutable"
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
