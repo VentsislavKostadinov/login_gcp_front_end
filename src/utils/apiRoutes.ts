@@ -2,4 +2,5 @@ export enum ApiRoutes {
     LOGIN = '/users/login',
     ME = '/users/me',
     REGISTER = '/users/register',
+    CONFIRM_REGISTER = '/users/register/confirm',
 }

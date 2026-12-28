@@ -1,0 +1,73 @@
+import { useState } from 'react'
+import type { SubmitEvent } from 'react'
+import { Alert, Box } from '@mui/material'
+import {
+    StyledFormTitle,
+    StyledLoginFormContent,
+} from '../common/styled/StyledLoginComponents'
+import CommonTextField from '../common/CommonTextField'
+import SendButton from './common/SendButton'
+import { useUserConfirmationRegister } from '../hooks/useUserConfirmationRegister'
+import type { ConfirmRegisterForm as ConfirmRegisterFormValues } from '../model/ConfirmRegisterForm.types'
+
+export const ConfirmRegisterForm = () => {
+    const [values, setValues] = useState<ConfirmRegisterFormValues>({
+        email: '',
+        code: '',
+    })
+    const [confirmed, setConfirmed] = useState(false)
+    const { loading, error, confirmRegister } = useUserConfirmationRegister()
+
+    const handleSubmit = async (event: SubmitEvent<HTMLFormElement>) => {
+        event.preventDefault()
+        setConfirmed(false)
+        const success = await confirmRegister(values)
+        if (success) setConfirmed(true)
+    }
+
+    return (
+        <Box component="form" onSubmit={handleSubmit}>
+            <StyledLoginFormContent>
+                <StyledFormTitle variant="h5" component="h1">
+                    Confirm registration
+                </StyledFormTitle>
+
+                <CommonTextField
+                    label="Email"
+                    type="email"
+                    value={values.email}
+                    onChange={(event) => {
+                        setConfirmed(false)
+                        setValues({ ...values, email: event.target.value })
+                    }}
+                    autoComplete="email"
+                    required
+                />
+
+                <CommonTextField
+                    label="Confirmation code"
+                    type="text"
+                    value={values.code}
+                    onChange={(event) => {
+                        setConfirmed(false)
+                        setValues({ ...values, code: event.target.value })
+                    }}
+                    autoComplete="one-time-code"
+                    slotProps={{ htmlInput: { inputMode: 'numeric' } }}
+                    required
+                />
+
+                {error && <Alert severity="error">{error.message}</Alert>}
+                {confirmed && (
+                    <Alert severity="success">
+                        Your account has been confirmed. You can now sign in.
+                    </Alert>
+                )}
+
+                <SendButton label="Confirm registration" loading={loading} />
+            </StyledLoginFormContent>
+        </Box>
+    )
+}
+
+export default ConfirmRegisterForm

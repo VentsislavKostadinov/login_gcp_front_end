@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import type { SubmitEvent } from 'react'
-import { Alert, Box } from '@mui/material'
+import { Alert, Box, Link } from '@mui/material'
+import { Link as RouterLink } from 'react-router-dom'
 import {
     StyledFormTitle,
     StyledLoginFormContent,
@@ -14,7 +15,7 @@ export const RegisterForm = () => {
     const [values, setValues] = useState<RegisterFormValues>({
         email: '',
         password: '',
-        confirmPassword: '',
+        repeatPassword: '',
     })
     const [passwordMismatch, setPasswordMismatch] = useState<boolean>(false)
     const [registered, setRegistered] = useState<boolean>(false)
@@ -24,7 +25,7 @@ export const RegisterForm = () => {
         event.preventDefault()
         setPasswordMismatch(false)
 
-        if (values.password !== values.confirmPassword) {
+        if (values.password !== values.repeatPassword) {
             setPasswordMismatch(true)
             return
         }
@@ -65,11 +66,11 @@ export const RegisterForm = () => {
                 <CommonTextField
                     label="Repeat password"
                     type="password"
-                    value={values.confirmPassword}
+                    value={values.repeatPassword}
                     onChange={(event) =>
                         setValues({
                             ...values,
-                            confirmPassword: event.target.value,
+                            repeatPassword: event.target.value,
                         })
                     }
                     autoComplete="new-password"
@@ -82,7 +83,10 @@ export const RegisterForm = () => {
                 {error && <Alert severity="error">{error.message}</Alert>}
                 {registered && (
                     <Alert severity="success">
-                        Your account has been created.
+                        Your account has been created.{' '}
+                        <Link component={RouterLink} to="/register/confirm">
+                            Confirm your registration
+                        </Link>
                     </Alert>
                 )}
 

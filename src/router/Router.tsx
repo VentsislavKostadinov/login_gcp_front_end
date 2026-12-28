@@ -8,6 +8,7 @@ import {
 } from 'react-router-dom'
 import Login from '../pages/Login'
 import Register from '../pages/Register'
+import ConfirmRegister from '../pages/ConfirmRegister'
 import Home from '../pages/Home'
 import type { LoginFormResponse } from '../model/LoginForm.types'
 
@@ -28,6 +29,7 @@ const AppRoutes = () => {
                 element={<Login onLoginSuccess={handleLoginSuccess} />}
             />
             <Route path="/register" element={<Register />} />
+            <Route path="/register/confirm" element={<ConfirmRegister />} />
             <Route
                 path="/home"
                 element={
