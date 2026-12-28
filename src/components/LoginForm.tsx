@@ -1,10 +1,12 @@
 import { useState } from 'react'
 import type { SubmitEvent } from 'react'
-import { Alert, Box, Button, TextField } from '@mui/material'
+import { Alert, Box } from '@mui/material'
 import {
     StyledFormTitle,
     StyledLoginFormContent,
 } from '../common/styled/StyledLoginComponents'
+import CommonTextField from '../common/CommonTextField'
+import SendButton from './common/SendButton'
 import { useUserLogin } from '../hooks/useUserLogin'
 import type { LoginFormResponse } from '../model/LoginForm.types'
 
@@ -19,14 +21,8 @@ export const LoginForm = ({ onLoginSuccess }: LoginFormProps) => {
 
     const handleSubmit = async (event: SubmitEvent<HTMLFormElement>) => {
         event.preventDefault()
-        let data: LoginFormResponse
-        try {
-            data = await login({ email, password })
-        } catch {
-            // The login hook exposes the error in the alert below.
-            return
-        }
-        onLoginSuccess(data)
+        const data = await login({ email, password })
+        if (data) onLoginSuccess(data)
     }
 
     return (
@@ -36,38 +32,27 @@ export const LoginForm = ({ onLoginSuccess }: LoginFormProps) => {
                     Sign in
                 </StyledFormTitle>
 
-                <TextField
+                <CommonTextField
                     label="Email"
                     type="email"
                     value={email}
                     onChange={(event) => setEmail(event.target.value)}
                     autoComplete="email"
                     required
-                    fullWidth
                 />
 
-                <TextField
+                <CommonTextField
                     label="Password"
                     type="password"
                     value={password}
                     onChange={(event) => setPassword(event.target.value)}
                     autoComplete="current-password"
                     required
-                    fullWidth
                 />
 
                 {error && <Alert severity="error">{error.message}</Alert>}
 
-                <Button
-                    type="submit"
-                    variant="contained"
-                    size="large"
-                    fullWidth
-                    loading={loading}
-                    disabled={loading}
-                >
-                    Sign in
-                </Button>
+                <SendButton label="Sign in" loading={loading} />
             </StyledLoginFormContent>
         </Box>
     )

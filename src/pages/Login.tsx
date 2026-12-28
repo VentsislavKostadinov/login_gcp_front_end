@@ -1,3 +1,5 @@
+import { Link, Typography } from '@mui/material'
+import { Link as RouterLink } from 'react-router-dom'
 import {
     StyledLoginCard,
     StyledLoginContainer,
@@ -16,6 +18,12 @@ export const Login = ({ onLoginSuccess }: LoginProps) => {
             <StyledLoginContainer>
                 <StyledLoginCard>
                     <LoginForm onLoginSuccess={onLoginSuccess} />
+                    <Typography align="center" sx={{ mt: 2 }}>
+                        Don&apos;t have an account?{' '}
+                        <Link component={RouterLink} to="/register">
+                            Sign up
+                        </Link>
+                    </Typography>
                 </StyledLoginCard>
             </StyledLoginContainer>
         </StyledLoginPageWrapper>
