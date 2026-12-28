@@ -17,18 +17,17 @@ export const RegisterForm = () => {
         password: '',
         repeatPassword: '',
     })
-    const [passwordMismatch, setPasswordMismatch] = useState<boolean>(false)
     const [registered, setRegistered] = useState<boolean>(false)
     const { loading, error, register } = useUserRegister()
+    const passwordMismatch =
+        values.repeatPassword.length > 0 &&
+        values.password !== values.repeatPassword
 
     const handleSubmit = async (event: SubmitEvent<HTMLFormElement>) => {
         event.preventDefault()
-        setPasswordMismatch(false)
 
-        if (values.password !== values.repeatPassword) {
-            setPasswordMismatch(true)
-            return
-        }
+        if (values.password.length < 6) return
+        if (values.password !== values.repeatPassword) return
 
         const data = await register(values)
         if (data) setRegistered(true)
@@ -60,6 +59,11 @@ export const RegisterForm = () => {
                         setValues({ ...values, password: event.target.value })
                     }
                     autoComplete="new-password"
+                    helperText="Password must be at least 6 characters."
+                    error={
+                        values.password.length > 0 && values.password.length < 6
+                    }
+                    slotProps={{ htmlInput: { minLength: 6 } }}
                     required
                 />
 
@@ -74,6 +78,7 @@ export const RegisterForm = () => {
                         })
                     }
                     autoComplete="new-password"
+                    error={passwordMismatch}
                     required
                 />
 
