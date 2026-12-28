@@ -14,13 +14,15 @@ export const useUserLogin = () => {
         { manual: true },
     )
 
-    const login = async (values: LoginFormValues) => {
+    const login = async (
+        values: LoginFormValues,
+    ): Promise<LoginFormResponse | null> => {
         try {
             const response = await execute({ data: values })
             return response.data
         } catch (err) {
             console.error('Failed to send username and password', err)
-            throw err
+            return null
         }
     }
 
