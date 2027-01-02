@@ -9,6 +9,7 @@ import {
 import Login from '../pages/Login'
 import Register from '../pages/Register'
 import ConfirmRegister from '../pages/ConfirmRegister'
+import ForgottenPassword from '../pages/ForgottenPassword'
 import Home from '../pages/Home'
 import type { LoginFormResponse } from '../model/LoginForm.types'
 
@@ -30,6 +31,7 @@ const AppRoutes = () => {
             />
             <Route path="/register" element={<Register />} />
             <Route path="/register/confirm" element={<ConfirmRegister />} />
+            <Route path="/forgot-password" element={<ForgottenPassword />} />
             <Route
                 path="/home"
                 element={

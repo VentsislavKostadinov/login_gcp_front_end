@@ -6,7 +6,7 @@ export const useRegisterApi = <TResponse, TBody = TResponse>(
     url: ApiRoutes,
     errorMessage: string,
 ) => {
-    const [{ data, loading, error }, execute] = useAxios<
+    const [{ data, loading, error, response }, execute] = useAxios<
         TResponse,
         TBody,
         unknown
@@ -23,5 +23,5 @@ export const useRegisterApi = <TResponse, TBody = TResponse>(
         }
     }
 
-    return { data, loading, error, send }
+    return { data, loading, error, response, send }
 }

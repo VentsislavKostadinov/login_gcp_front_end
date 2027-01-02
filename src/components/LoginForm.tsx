@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import type { SubmitEvent } from 'react'
-import { Alert, Box } from '@mui/material'
+import { Alert, Box, Link } from '@mui/material'
+import { Link as RouterLink } from 'react-router-dom'
 import {
     StyledFormTitle,
     StyledLoginFormContent,
@@ -65,8 +66,15 @@ export const LoginForm = ({ onLoginSuccess }: LoginFormProps) => {
                     required
                 />
 
-                {error && <Alert severity="error">{error.message}</Alert>}
+                <Link
+                    component={RouterLink}
+                    to="/forgot-password"
+                    sx={{ alignSelf: 'flex-end' }}
+                >
+                    Forgotten password
+                </Link>
 
+                {error && <Alert severity="error">{error.message}</Alert>}
                 <SendButton
                     label="Sign in"
                     loading={loading}
