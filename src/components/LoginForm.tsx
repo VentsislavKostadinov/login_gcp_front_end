@@ -7,7 +7,7 @@ import {
 } from '../common/styled/StyledLoginComponents'
 import CommonTextField from '../common/CommonTextField'
 import SendButton from './common/SendButton'
-import { useUserLogin } from '../hooks/useUserLogin'
+import { useUserLogin } from '../hooks/login/useUserLogin'
 import type { LoginFormResponse } from '../model/LoginForm.types'
 
 type LoginFormProps = {

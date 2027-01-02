@@ -4,7 +4,7 @@ import {
     StyledProfileContainer,
     StyledProfileContent,
 } from '../common/styled/StyledUserProfileComponents'
-import { useUserData } from '../hooks/useUserData'
+import { useUserData } from '../hooks/users/useUserData'
 import { UserProfile } from '../components/UserProfile'
 
 type HomeProps = {

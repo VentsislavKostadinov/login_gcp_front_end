@@ -8,8 +8,8 @@ import {
 } from '../common/styled/StyledLoginComponents'
 import CommonTextField from '../common/CommonTextField'
 import SendButton from './common/SendButton'
-import { useUserConfirmationRegister } from '../hooks/useUserConfirmationRegister'
-import { useUserResendRegister } from '../hooks/useUserResendRegister'
+import { useUserConfirmationRegister } from '../hooks/register/useUserConfirmationRegister'
+import { useUserResendRegister } from '../hooks/register/useUserResendRegister'
 import type { ConfirmRegisterForm as ConfirmRegisterFormValues } from '../model/ConfirmRegisterForm.types'
 
 export const ConfirmRegisterForm = () => {
