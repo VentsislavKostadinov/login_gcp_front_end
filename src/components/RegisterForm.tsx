@@ -17,7 +17,7 @@ export const RegisterForm = () => {
         password: '',
         repeatPassword: '',
     })
-    const [registered, setRegistered] = useState<boolean>(false)
+    const [registeredEmail, setRegisteredEmail] = useState<string | null>(null)
     const { loading, error, register } = useUserRegister()
     const passwordMismatch =
         values.repeatPassword.length > 0 &&
@@ -30,7 +30,7 @@ export const RegisterForm = () => {
         if (values.password !== values.repeatPassword) return
 
         const data = await register(values)
-        if (data) setRegistered(true)
+        if (data) setRegisteredEmail(values.email)
     }
 
     return (
@@ -86,10 +86,14 @@ export const RegisterForm = () => {
                     <Alert severity="error">Passwords do not match.</Alert>
                 )}
                 {error && <Alert severity="error">{error.message}</Alert>}
-                {registered && (
+                {registeredEmail && (
                     <Alert severity="success">
                         Your account has been created.{' '}
-                        <Link component={RouterLink} to="/register/confirm">
+                        <Link
+                            component={RouterLink}
+                            to="/register/confirm"
+                            state={{ email: registeredEmail }}
+                        >
                             Confirm your registration
                         </Link>
                     </Alert>
