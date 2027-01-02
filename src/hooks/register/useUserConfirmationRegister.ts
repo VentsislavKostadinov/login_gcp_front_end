@@ -1,6 +1,6 @@
 import useAxios from 'axios-hooks'
-import { ApiRoutes } from '../utils/apiRoutes'
-import type { ConfirmRegisterForm } from '../model/ConfirmRegisterForm.types'
+import { ApiRoutes } from '../../utils/apiRoutes'
+import type { ConfirmRegisterForm } from '../../model/ConfirmRegisterForm.types'
 
 export const useUserConfirmationRegister = () => {
     const [{ data, loading, error }, execute] = useAxios<ConfirmRegisterForm>(

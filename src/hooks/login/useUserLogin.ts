@@ -1,9 +1,9 @@
 import useAxios from 'axios-hooks'
-import { ApiRoutes } from '../utils/apiRoutes'
+import { ApiRoutes } from '../../utils/apiRoutes'
 import type {
     LoginFormResponse,
     LoginFormValues,
-} from '../model/LoginForm.types'
+} from '../../model/LoginForm.types'
 
 export const useUserLogin = () => {
     const [{ data, loading, error }, execute] = useAxios<LoginFormResponse>(

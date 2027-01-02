@@ -1,6 +1,6 @@
 import useAxios from 'axios-hooks'
-import { ApiRoutes } from '../utils/apiRoutes'
-import type { RegisterFormValues } from '../model/RegisterForm.types'
+import { ApiRoutes } from '../../utils/apiRoutes'
+import type { RegisterFormValues } from '../../model/RegisterForm.types'
 
 export const useUserRegister = () => {
     const [{ data, loading, error }, execute] = useAxios<RegisterFormValues>(

@@ -8,7 +8,7 @@ import {
 } from '../common/styled/StyledLoginComponents'
 import CommonTextField from '../common/CommonTextField'
 import SendButton from './common/SendButton'
-import { useUserRegister } from '../hooks/useUserRegister'
+import { useUserRegister } from '../hooks/register/useUserRegister'
 import type { RegisterFormValues } from '../model/RegisterForm.types'
 
 export const RegisterForm = () => {

@@ -1,5 +1,5 @@
 import useAxios from 'axios-hooks'
-import { ApiRoutes } from '../utils/apiRoutes'
+import { ApiRoutes } from '../../utils/apiRoutes'
 
 export const useUserResendRegister = () => {
     const [{ data, loading, error }, execute] = useAxios<unknown>(

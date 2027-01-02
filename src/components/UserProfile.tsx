@@ -1,5 +1,5 @@
 import { Alert, Typography } from '@mui/material'
-import type { useUserData } from '../hooks/useUserData'
+import type { useUserData } from '../hooks/users/useUserData'
 
 type UserProfileProps = ReturnType<typeof useUserData>
 
