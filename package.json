@@ -8,6 +8,7 @@
         "build": "tsc -b && vite build",
         "postbuild": "node -e \"require('fs').copyFileSync('dist/index.html','dist/404.html')\"",
         "lint": "eslint .",
+        "tsc-eslint": "tsc && eslint",
         "preview": "vite preview",
         "prepare": "husky"
     },

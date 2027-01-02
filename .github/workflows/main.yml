@@ -30,6 +30,9 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Check TypeScript and ESLint
+        run: npm run tsc-eslint
+
       - name: Build app
         run: npm run build
         env:
