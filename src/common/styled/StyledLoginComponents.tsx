@@ -29,3 +29,12 @@ export const StyledLoginFormContent = (props: StackProps) => (
 export const StyledFormTitle = styled(Typography)({
     fontWeight: 600,
 }) as typeof Typography
+
+export const StyledPasswordRequirement = styled(Typography)(({ theme }) => ({
+    ...theme.typography.caption,
+    color: theme.palette.text.secondary,
+    '&::before': {
+        content: '"* "',
+        color: colors.danger,
+    },
+}))

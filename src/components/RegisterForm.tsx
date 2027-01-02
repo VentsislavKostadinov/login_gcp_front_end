@@ -1,45 +1,54 @@
 import { useState } from 'react'
 import type { SubmitEvent } from 'react'
-import { Alert, Box, Link } from '@mui/material'
-import { Link as RouterLink } from 'react-router-dom'
+import { Alert, Box } from '@mui/material'
+import { useNavigate } from 'react-router-dom'
 import {
     StyledFormTitle,
     StyledLoginFormContent,
+    StyledPasswordRequirement,
 } from '../common/styled/StyledLoginComponents'
 import CommonTextField from '../common/CommonTextField'
+import CommonPasswordField from '../common/CommonPasswordField'
 import SendButton from './common/SendButton'
 import { useUserRegister } from '../hooks/register/useUserRegister'
 import type { RegisterFormValues } from '../model/RegisterForm.types'
+import { isValidEmail } from '../utils/validateEmail'
 
 export const RegisterForm = () => {
+    const navigate = useNavigate()
+    const [emailTouched, setEmailTouched] = useState<boolean>(false)
     const [values, setValues] = useState<RegisterFormValues>({
         email: '',
         password: '',
         repeatPassword: '',
     })
-    const [registeredEmail, setRegisteredEmail] = useState<string | null>(null)
     const { loading, error, register } = useUserRegister()
+    const emailInvalid = !isValidEmail(values.email)
     const passwordMismatch =
         values.repeatPassword.length > 0 &&
         values.password !== values.repeatPassword
+    const isRegisterFormValid =
+        !emailInvalid &&
+        values.password.length >= 6 &&
+        values.password === values.repeatPassword
 
     const handleSubmit = async (event: SubmitEvent<HTMLFormElement>) => {
         event.preventDefault()
 
-        if (values.password.length < 6) return
-        if (values.password !== values.repeatPassword) return
+        if (!isRegisterFormValid) return
 
         const data = await register(values)
-        if (data) setRegisteredEmail(values.email)
+        if (data) {
+            navigate('/register/confirm', { state: { email: values.email } })
+        }
     }
 
     return (
-        <Box component="form" onSubmit={handleSubmit}>
+        <Box component="form" onSubmit={handleSubmit} noValidate>
             <StyledLoginFormContent>
                 <StyledFormTitle variant="h5" component="h1">
                     Create account
                 </StyledFormTitle>
-
                 <CommonTextField
                     label="Email"
                     type="email"
@@ -48,28 +57,33 @@ export const RegisterForm = () => {
                         setValues({ ...values, email: event.target.value })
                     }
                     autoComplete="email"
+                    onBlur={() => setEmailTouched(true)}
+                    error={emailTouched && emailInvalid}
+                    helperText={
+                        emailTouched &&
+                        emailInvalid &&
+                        'Enter a valid email address.'
+                    }
                     required
                 />
 
-                <CommonTextField
+                <CommonPasswordField
                     label="Password"
-                    type="password"
+                    placeholder="Please type"
                     value={values.password}
                     onChange={(event) =>
                         setValues({ ...values, password: event.target.value })
                     }
                     autoComplete="new-password"
-                    helperText="Password must be at least 6 characters."
                     error={
                         values.password.length > 0 && values.password.length < 6
                     }
-                    slotProps={{ htmlInput: { minLength: 6 } }}
                     required
                 />
 
-                <CommonTextField
+                <CommonPasswordField
                     label="Repeat password"
-                    type="password"
+                    placeholder="Please type"
                     value={values.repeatPassword}
                     onChange={(event) =>
                         setValues({
@@ -82,24 +96,20 @@ export const RegisterForm = () => {
                     required
                 />
 
+                <StyledPasswordRequirement id="password-requirement">
+                    Password must be at least 6 characters.
+                </StyledPasswordRequirement>
+
                 {passwordMismatch && (
                     <Alert severity="error">Passwords do not match.</Alert>
                 )}
                 {error && <Alert severity="error">{error.message}</Alert>}
-                {registeredEmail && (
-                    <Alert severity="success">
-                        Your account has been created.{' '}
-                        <Link
-                            component={RouterLink}
-                            to="/register/confirm"
-                            state={{ email: registeredEmail }}
-                        >
-                            Confirm your registration
-                        </Link>
-                    </Alert>
-                )}
 
-                <SendButton label="Register" loading={loading} />
+                <SendButton
+                    label="Register"
+                    loading={loading}
+                    disabled={!isRegisterFormValid}
+                />
             </StyledLoginFormContent>
         </Box>
     )
