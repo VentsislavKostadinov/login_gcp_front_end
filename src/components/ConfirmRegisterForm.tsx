@@ -1,7 +1,8 @@
 import { useState } from 'react'
 import type { SubmitEvent } from 'react'
 import { Alert, Box, Button } from '@mui/material'
-import { useLocation } from 'react-router-dom'
+import { useLocation, useNavigate } from 'react-router-dom'
+import type { Location } from 'react-router-dom'
 import {
     StyledFormTitle,
     StyledLoginFormContent,
@@ -13,27 +14,19 @@ import { useUserResendRegister } from '../hooks/register/useUserResendRegister'
 import type { ConfirmRegisterForm as ConfirmRegisterFormValues } from '../model/ConfirmRegisterForm.types'
 
 export const ConfirmRegisterForm = () => {
-    const locationState: unknown = useLocation().state
-    const registeredEmail =
-        typeof locationState === 'object' &&
-        locationState !== null &&
-        'email' in locationState &&
-        typeof locationState.email === 'string'
-            ? locationState.email
-            : ''
+    const navigate = useNavigate()
+    const { state }: Location<{ email?: string } | null> = useLocation()
     const [values, setValues] = useState<ConfirmRegisterFormValues>({
-        email: registeredEmail,
+        email: state?.email ?? '',
         code: '',
     })
-    const [confirmed, setConfirmed] = useState(false)
     const { loading, error, confirmRegister } = useUserConfirmationRegister()
     const { loading: resending, resendRegister } = useUserResendRegister()
 
     const handleSubmit = async (event: SubmitEvent<HTMLFormElement>) => {
         event.preventDefault()
-        setConfirmed(false)
         const success = await confirmRegister(values)
-        if (success) setConfirmed(true)
+        if (success) navigate('/login')
     }
 
     return (
@@ -48,7 +41,6 @@ export const ConfirmRegisterForm = () => {
                     type="email"
                     value={values.email}
                     onChange={(event) => {
-                        setConfirmed(false)
                         setValues({ ...values, email: event.target.value })
                     }}
                     autoComplete="email"
@@ -60,7 +52,6 @@ export const ConfirmRegisterForm = () => {
                     type="text"
                     value={values.code}
                     onChange={(event) => {
-                        setConfirmed(false)
                         setValues({ ...values, code: event.target.value })
                     }}
                     autoComplete="one-time-code"
@@ -69,11 +60,6 @@ export const ConfirmRegisterForm = () => {
                 />
 
                 {error && <Alert severity="error">{error.message}</Alert>}
-                {confirmed && (
-                    <Alert severity="success">
-                        Your account has been confirmed. You can now sign in.
-                    </Alert>
-                )}
                 <SendButton label="Confirm registration" loading={loading} />
                 <Button
                     type="button"
